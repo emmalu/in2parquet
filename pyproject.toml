@@ -1,0 +1,36 @@
+[project]
+name = "in2parquet"
+version = "0.1.0"
+description = "CLI tool to convert datasets into (geo)parquet"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx",
+    "geopandas",
+    "pyarrow",
+    "folium",
+    "tqdm",
+    "pyproj",
+    "matplotlib",
+    "mapclassify",
+    "duckdb",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-httpx",
+]
+
+[project.scripts]
+in2parquet = "in2parquet.to_parquet:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
